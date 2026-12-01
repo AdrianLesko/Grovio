@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken'
 
 export async function register (req,res,next) {
   try {
-    const {username, email, password } = req.body
+    const {username, email, password, rememberMe} = req.body
 
     if (!username || !email || !password){
       const err = new Error('Are fields must be filled corectlly')
@@ -41,8 +41,8 @@ export async function register (req,res,next) {
       email: newUser.email,
       id: newUser.id
     }
-
-    const token = jwt.sign(tokenForUser, process.env.JWT_SECRET, {expiresIn: '2h'})
+    const expiresIn = rememberMe ? '30d' : '2h'
+    const token = jwt.sign(tokenForUser, process.env.JWT_SECRET, {expiresIn})
     res.status(201).json({token, user: newUser})
   } catch (err) {
     next(err)
@@ -52,7 +52,7 @@ export async function register (req,res,next) {
 
 export async function login (req, res, next) {
   try {
-    const {email, password} = req.body 
+    const {email, password, rememberMe} = req.body 
 
     if (!email || !password) {
       const err = new Error('You must provide email and password in correct format')
@@ -83,6 +83,7 @@ export async function login (req, res, next) {
      id: user.id
     }
 
+    const expiresIn = rememberMe ? '30d' : '2h'
     const token = jwt.sign(tokenForUser, process.env.JWT_SECRET, {expiresIn: '2h'})
 
     res.status(200).json({token, user})
