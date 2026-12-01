@@ -15,9 +15,11 @@ export default function AuthPage () {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
+  const [rememberMe, setRememberMe] = useState(true)
+
   const handleRegister = async (e) => {
     e.preventDefault()
-    const success = await register(username, email, password)
+    const success = await register(username, email, password, rememberMe)
     if (success) {
       window.umami?.track('user_registered')
       navigate('/groups')
@@ -26,7 +28,7 @@ export default function AuthPage () {
 
   const handleLogin = async (e) => {
     e.preventDefault()
-    const success = await login(email, password)
+    const success = await login(email, password, rememberMe)
     if (success) {
       window.umami?.track('user_logged_in')
       navigate('/groups')
@@ -70,6 +72,10 @@ export default function AuthPage () {
                 <div className='flex flex-row items-center gap-2'>
                   <input type='checkbox' className='checkbox checkbox-xs checkbox-primary' checked={showPass} onChange={ () => setShowPass(prev => !prev)} />
                   <label className='label'>Ukázať heslo</label>
+                </div>
+                <div className='flex flex-row items-center gap-2'>
+                  <input type='checkbox' className='checkbox checkbox-xs checkbox-primary' checked={rememberMe} onChange={ () => setRememberMe(prev => !prev)} />
+                  <label className='label'>Zapamätať si ma</label>
                 </div>
               </div>
             </div>

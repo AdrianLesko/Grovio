@@ -1,12 +1,12 @@
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api'
 
-export const userRegister = async (username, email, password) => {
+export const userRegister = async (username, email, password, rememberMe) => {
   const response = await fetch(API_URL + '/auth/register', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({
-      username, email, password
+      username, email, password, rememberMe
     })
   })
 
@@ -19,11 +19,11 @@ export const userRegister = async (username, email, password) => {
   return data //{token, newUser}
 } 
 
-export const userLogin = async (email, password) => {
+export const userLogin = async (email, password, rememberMe) => {
   const response = await fetch(API_URL + '/auth/login', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'}, 
-    body: JSON.stringify({email, password})
+    body: JSON.stringify({email, password, rememberMe})
   })
 
   if (!response.ok){

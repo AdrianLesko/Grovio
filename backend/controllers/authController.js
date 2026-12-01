@@ -84,7 +84,7 @@ export async function login (req, res, next) {
     }
 
     const expiresIn = rememberMe ? '30d' : '2h'
-    const token = jwt.sign(tokenForUser, process.env.JWT_SECRET, {expiresIn: '2h'})
+    const token = jwt.sign(tokenForUser, process.env.JWT_SECRET, {expiresIn})
 
     res.status(200).json({token, user})
   } catch (err) {next(err)}

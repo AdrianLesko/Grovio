@@ -4,13 +4,30 @@ import { userLogin, userRegister } from '../services/authApi.js'
 
 export const AuthProvider = ({ children }) => {
 
+  const clearStorage = (item) => {
+    sessionStorage.removeItem(item)
+    localStorage.removeItem(item)
+  }
+
   const [token, setToken] = useState( () => {
-    return localStorage.getItem('token') || null
+   
+    const localToken  = localStorage.getItem('token') || null 
+
+    if (!localToken) {
+      return sessionStorage.getItem('token') || null
+    }
+
+    return localToken
+   
   })
 
   const [user, setUser] = useState( () => {
-    const savedUser = localStorage.getItem('user')
-    return savedUser ? JSON.parse(savedUser) : null
+
+    const localUser = localStorage.getItem('user') || null
+    if (!localUser) {
+      return JSON.parse(sessionStorage.getItem('user')) || null
+    }
+    return JSON.parse(localUser)
   })
 
   const isAuthenticated = Boolean(token)
@@ -25,19 +42,26 @@ export const AuthProvider = ({ children }) => {
     return () => clearTimeout(timer)
   }, [error])
 
-  const login = async (email, password) => {
+  const login = async (email, password, rememberMe) => {
     try {
       setIsLoading(true)
-      const {token, user} = await userLogin(email, password)
+      const {token, user} = await userLogin(email, password, rememberMe)
 
       setUser({...user, token: token})
       setToken(token)
 
-      localStorage.setItem('user', JSON.stringify({...user, token: token}))
-      localStorage.setItem('token', token)
-
+      if (rememberMe) {
+        clearStorage('user')
+        clearStorage('token')
+        localStorage.setItem('user', JSON.stringify({...user, token: token, rememberMe}))
+        localStorage.setItem('token', token)
+      } else if (!rememberMe) {
+        clearStorage('user')
+        clearStorage('token')
+        sessionStorage.setItem('user', JSON.stringify({...user, token: token, rememberMe}))
+        sessionStorage.setItem('token', token)
+      }
       return true
-
     } catch (err) {
       setError(err.message)
       return false
@@ -46,17 +70,24 @@ export const AuthProvider = ({ children }) => {
     }
   }
 
-  const register = async (username, email, password) => {
+  const register = async (username, email, password, rememberMe) => {
     try {
       setIsLoading(true)
-      const {token, user} = await userRegister(username, email, password)
+      const {token, user} = await userRegister(username, email, password, rememberMe)
 
       setUser({...user, token: token})
       setToken(token)
-
-      localStorage.setItem('user', JSON.stringify({...user, token: token}))
-      localStorage.setItem('token', token)
-
+      if (rememberMe) {
+        clearStorage('user')
+        clearStorage('token')
+        localStorage.setItem('user', JSON.stringify({...user, token: token, rememberMe}))
+        localStorage.setItem('token', token)
+      } else if (!rememberMe) {
+        clearStorage('user') 
+        clearStorage('token')
+        sessionStorage.setItem('user', JSON.stringify({...user, token: token, rememberMe}))
+        sessionStorage.setItem('token', token)
+      }
       return true
     } catch (err) {
       setError(err.message)
@@ -69,9 +100,8 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     setUser(null)
     setToken(null)
-
-    localStorage.removeItem('user')
-    localStorage.removeItem('token')
+    clearStorage('user')
+    clearStorage('token')
   }
 
 
