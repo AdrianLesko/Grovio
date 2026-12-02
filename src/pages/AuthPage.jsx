@@ -1,11 +1,11 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Navigate } from 'react-router-dom'
 import { useAuthContext } from '../context/AuthContext.js'
 import { useState } from 'react'
 
 import ErrorToast from '../components/publicUI/errorToast.jsx'
 
 export default function AuthPage () {
-  const { login, register, error} = useAuthContext()
+  const { login, register, error, isAuthenticated} = useAuthContext()
   const navigate = useNavigate()
 
   const [isLogin, setIsLogin] = useState(true)
@@ -17,6 +17,11 @@ export default function AuthPage () {
 
   const [rememberMe, setRememberMe] = useState(true)
 
+
+  if (isAuthenticated) {
+    return <Navigate to='/groups' replace />
+  }
+  
   const handleRegister = async (e) => {
     e.preventDefault()
     const success = await register(username, email, password, rememberMe)

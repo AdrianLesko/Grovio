@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
 
   const [token, setToken] = useState( () => {
    
-    const localToken  = localStorage.getItem('token') || null 
+    const localToken = localStorage.getItem('token') || null 
 
     if (!localToken) {
       return sessionStorage.getItem('token') || null

@@ -1,9 +1,10 @@
 import { Link, Outlet, useLocation} from 'react-router-dom'
 import { ShoppingCartPlus } from 'lucide-react'
-
+import { useAuthContext } from '../context/AuthContext.js'
 
 export default function PublicLayout (){
   const location = useLocation()
+  const { isAuthenticated } = useAuthContext()
   return (
     <div className='min-h-screen flex flex-col bg-base-200'>
       <header className='px-4 mb-8 md:px-8 w-full max-w-5xl mx-auto mt-2 '>
@@ -12,7 +13,7 @@ export default function PublicLayout (){
             <ShoppingCartPlus className='h-10' />
             <h1 className='text-2xl font-extrabold text-base-content'>Grovio</h1>
           </Link>
-          {location.pathname !== '/login' && <Link className='btn' to='/login'>Prihlásiť sa</Link>}
+          {location.pathname !== '/login' && <Link className='btn' to={isAuthenticated ? '/groups' : '/login'}>{isAuthenticated ? 'Prejsť na appku' : 'Prihlásiť sa'}</Link>}
         </div>
       </header>
       <main className='flex-1'>
