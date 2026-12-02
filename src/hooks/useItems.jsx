@@ -83,6 +83,18 @@ export function useItems() {
     }
   };
 
+  const deleteBoughtItems = async () => {
+    try {
+      setIsLoading(true)
+      await itemsApi.deleteBought(token, groupId)
+      setItems(prev => prev.filter(item => item.isBought === false))
+    } catch (err) {
+      setError(err)
+    } finally{
+      setIsLoading(false)
+    }
+  }
+
   const toggleItem = async (itemToToggle) => {
     try {
       setIsLoading(true)
@@ -136,6 +148,7 @@ export function useItems() {
     itemToEdit,
     addItem,
     deleteItem,
+    deleteBoughtItems,
     toggleItem,
     openEdit,
     updateItem,

@@ -6,6 +6,7 @@ import EditForm from '../components/appUI/EditForm.jsx'
 import {useItems} from '../hooks/useItems'
 import {ItemContext} from '../context/ItemContext.jsx'
 import ToastError from '../components/appUI/Toast.jsx'
+import BottomBar from '../components/appUI/BottomBar.jsx'
 
 
 
@@ -25,14 +26,14 @@ export default function DashboardPage () {
     modalType, 
     setModalType, 
     itemToEdit, 
-    addItem, deleteItem, toggleItem, openEdit, updateItem} = useItems()
+    addItem, deleteItem, deleteBoughtItems, toggleItem, openEdit, updateItem} = useItems()
 
 
   return (
 
 
     <>
-      <ItemContext.Provider value={{group, leaveOrDeleteGroup, items,isLoading, setModalType, setIsOpen, addItem, updateItem, deleteItem, toggleItem, openEdit, itemToEdit}}>
+      <ItemContext.Provider value={{group, leaveOrDeleteGroup, items,isLoading, setModalType, setIsOpen, addItem, updateItem, deleteItem, deleteBoughtItems, toggleItem, openEdit, itemToEdit}}>
           <Modal isOpen={isOpen} setIsOpen={setIsOpen}>
             {modalType === 'add' && <AddForm setOpen={setIsOpen} />}
             {modalType === 'edit' && <EditForm setOpen={setIsOpen} />}
@@ -45,6 +46,8 @@ export default function DashboardPage () {
               <Header />
               
               <Hero />
+
+              <BottomBar items={items}/>
           </div>
         </ItemContext.Provider>
     </>

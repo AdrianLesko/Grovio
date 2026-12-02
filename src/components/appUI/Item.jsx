@@ -12,7 +12,7 @@ export default function Item ( { item } ) {
       onClick={() => toggleItem(item)}
     >
       <div className='flex items-center gap-3 flex-1 min-w-0'>
-        <input type='checkbox' className='checkbox checkbox-sm checkbox-primary' checked={item.isBought} onChange={() => toggleItem(item)}/>
+        <input type='checkbox' className='checkbox checkbox-sm checkbox-primary' checked={item.isBought} onClick={e => e.stopPropagation()} onChange={() => toggleItem(item)}/>
           <div className='flex flex-row gap-2 items-center'>
             <h3 className={`text-base wrap-break-word font-semibold ${item.isBought ? 'line-through text-base-content/40' : 'text-base-content'}`}>
               {item.title}

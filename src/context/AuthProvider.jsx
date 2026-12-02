@@ -25,9 +25,25 @@ export const AuthProvider = ({ children }) => {
 
     const localUser = localStorage.getItem('user') || null
     if (!localUser) {
-      return JSON.parse(sessionStorage.getItem('user')) || null
+      try {
+        return JSON.parse(sessionStorage.getItem('user')) || null
+      } catch (err) {
+        clearStorage('user')
+        clearStorage('token')
+        void err 
+        return null
+      }
+      
     }
-    return JSON.parse(localUser)
+    try {
+      return JSON.parse(localUser)
+    } catch (err) {
+      clearStorage('user')
+      clearStorage('token')
+      void err
+      return null
+    }
+    
   })
 
   const isAuthenticated = Boolean(token)

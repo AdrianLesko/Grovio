@@ -19,8 +19,8 @@ export default function ShoppingList ({ filterVal }) {
 
   const filteredItems = filterItems()
 
-  return !isLoading ?
-    items.length > 0 ?
+  return !(isLoading && items.length === 0) ?
+    filteredItems.length > 0 ?
     (
       <ul className='list rounded-box h-full flex flex-col gap-2'>
         {filteredItems.map(item => <Item item={item} key={item.id} />)}
@@ -28,7 +28,7 @@ export default function ShoppingList ({ filterVal }) {
     ) :
     (
       <div className='bg-base-200 rounded-box h-full flex flex-col gap-1 items-center justify-center'>
-        <span className='text-base-content/60 font-medium'>No items yet.</span>
+        <span className='text-base-content/60 font-medium'>Zatiaľ žiadne položky.</span>
       </div>
     )
   :

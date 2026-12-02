@@ -8,7 +8,7 @@ export default function Header () {
 
   const {logout} = useAuthContext()
   const { user } = useAuthContext()
-  const username = user.username
+  const username = user?.username
 
   const navigate = useNavigate()
   
