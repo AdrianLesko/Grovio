@@ -1,24 +1,21 @@
 import { Trash } from 'lucide-react'
 import {useItemContext} from '../../context/ItemContext.jsx'
 
-export default function BottomBar ( {items} ) {
-  const { deleteBoughtItems } = useItemContext()
+export default function BottomBar ( {items, setIsOpen, setModalType} ) {
+  const { isLoading} = useItemContext()
   const boughtItems = items?.filter(item => item.isBought)
 
   
 
   const handleClick = () => {
 
-    if (!boughtItems || boughtItems < 1 ) {
+    if (!boughtItems || boughtItems.length < 1 ) {
       window.alert('Nemáte položky na vymazanie')
+      return 
     }
 
-    const msg = `Naozaj chcete vymazať všetky kúpené položky (${boughtItems.length})?`
-
-    if (!window.confirm(msg)) return
-    
-    deleteBoughtItems()
-
+    setIsOpen(true)
+    setModalType('deleteAll')
   }
 
   return (
@@ -31,7 +28,13 @@ export default function BottomBar ( {items} ) {
       flex flex-row items-center justify-center gap-2
       ' >
 
-        <button className='btn btn-ghost btn-circle hover:text-red-500/30' onClick={() => handleClick()} disabled={boughtItems.length < 1}><Trash /></button>
+        <button className='btn btn-ghost btn-circle hover:text-red-500/30' onClick={() => handleClick()} disabled={boughtItems.length < 1 || isLoading}>
+          {
+            isLoading ?
+              <span className="loading loading-ring loading-md"></span> :
+              <Trash />
+          }
+        </button>
       
     </div>
   )

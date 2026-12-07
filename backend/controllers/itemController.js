@@ -18,7 +18,7 @@ const getItems = async (req, res, next) => {
   try {
     const { user, group } = req
     validateReqContent(user, group)
-    const items = await Item.find({ group: group.id }).populate('addedBy', 'username')
+    const items = await Item.find({ group: group.id }).sort({createdAt: -1}).populate('addedBy', 'username')
     res.status(200).json(items)
   } catch (err) {
     next(err);
@@ -81,6 +81,19 @@ const deleteItem = async (req, res, next) => {
   }
 };
 
+const deleteBought = async (req,res,next) => {
+  try {
+    const { user, group} = req
+    validateReqContent(user, group)
+
+    await Item.deleteMany({group: group._id, isBought: true})
+
+    res.status(200).json({msg: 'deleted'})
+  } catch (err) {
+    next(err)
+  }
+}
+
 const updateItem = async (req, res, next) => {
   try {
     const id = req.params.id;
@@ -116,4 +129,4 @@ const updateItem = async (req, res, next) => {
   }
 };
 
-export { getItems, createItem, deleteItem, updateItem };
+export { getItems, createItem, deleteItem, updateItem, deleteBought };

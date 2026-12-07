@@ -1,10 +1,14 @@
 import Header from '../components/appUI/Header.jsx'
 import Hero from '../components/appUI/Hero.jsx'
 import Modal from '../components/appUI/Modal.jsx'
+
 import AddForm from '../components/appUI/AddForm.jsx'
 import EditForm from '../components/appUI/EditForm.jsx'
+import DeleteAllForm from '../components/appUI/DeleteAllForm.jsx'
+
 import {useItems} from '../hooks/useItems'
 import {ItemContext} from '../context/ItemContext.jsx'
+
 import ToastError from '../components/appUI/Toast.jsx'
 import BottomBar from '../components/appUI/BottomBar.jsx'
 
@@ -37,6 +41,7 @@ export default function DashboardPage () {
           <Modal isOpen={isOpen} setIsOpen={setIsOpen}>
             {modalType === 'add' && <AddForm setOpen={setIsOpen} />}
             {modalType === 'edit' && <EditForm setOpen={setIsOpen} />}
+            {modalType === 'deleteAll' && <DeleteAllForm items={items}/>}
           </Modal>
 
           <ToastError error={error} setError={setError}/>
@@ -47,7 +52,7 @@ export default function DashboardPage () {
               
               <Hero />
 
-              <BottomBar items={items}/>
+              <BottomBar items={items} setIsOpen={setIsOpen} setModalType={setModalType}/>
           </div>
         </ItemContext.Provider>
     </>

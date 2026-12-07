@@ -98,15 +98,15 @@ const patchItem = async (item, token, groupId) => {
 const deleteBought = async (token, groupId) => {
   const response = await fetch(getUrl(groupId) + '/bought', {
     method: 'DELETE',
-    headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${token}`}
+    headers: { 'Authorization': `Bearer ${token}`}
   })
 
   if (!response.ok) {
-    const errorData = response.json()
+    const errorData = await response.json()
     throw new Error(errorData.msg)
   }
 
-  return
+  return true
 }
 
 export {getAll, createItem, deleteItem, toggleItem, patchItem, deleteBought}

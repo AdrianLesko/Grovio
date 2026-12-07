@@ -84,12 +84,14 @@ export function useItems() {
   };
 
   const deleteBoughtItems = async () => {
+    const backupItems = [...items]
     try {
       setIsLoading(true)
+      setItems(prev => prev.filter(item => !item.isBought))
       await itemsApi.deleteBought(token, groupId)
-      setItems(prev => prev.filter(item => item.isBought === false))
     } catch (err) {
       setError(err)
+      setItems(backupItems)
     } finally{
       setIsLoading(false)
     }
@@ -117,6 +119,7 @@ export function useItems() {
     setIsOpen(true);
   };
 
+ 
   const updateItem = async (newItem) => {
     try {
       setIsLoading(true)
