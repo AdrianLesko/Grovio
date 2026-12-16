@@ -23,6 +23,7 @@ export default function DashboardPage () {
     setError,
     group,
     leaveOrDeleteGroup,
+    reorderItems,
     items,
     isOpen,
     setIsOpen, 
@@ -37,7 +38,7 @@ export default function DashboardPage () {
 
 
     <>
-      <ItemContext.Provider value={{group, leaveOrDeleteGroup, items,isLoading, setModalType, setIsOpen, addItem, updateItem, deleteItem, deleteBoughtItems, toggleItem, openEdit, itemToEdit}}>
+      <ItemContext.Provider value={{group, leaveOrDeleteGroup, reorderItems, items,isLoading, setModalType, setIsOpen, addItem, updateItem, deleteItem, deleteBoughtItems, toggleItem, openEdit, itemToEdit}}>
           <Modal isOpen={isOpen} setIsOpen={setIsOpen}>
             {modalType === 'add' && <AddForm setOpen={setIsOpen} />}
             {modalType === 'edit' && <EditForm setOpen={setIsOpen} />}

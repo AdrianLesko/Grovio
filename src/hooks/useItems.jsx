@@ -47,6 +47,20 @@ export function useItems() {
     }
   }, [token, groupId]);
 
+  const reorderItems = async (newUnboughtItems) => {
+    const backup = [...items]
+    const boughtItems = items.filter(item => item.isBought)
+    const orderedIds = newUnboughtItems.map(item => item.id)
+
+    setItems([...newUnboughtItems, ...boughtItems])
+    try {
+      await itemsApi.reorderItems(orderedIds, token, groupId)
+    } catch (err) {
+      setError(err)
+      setItems(backup)
+    } 
+  }
+
   const leaveOrDeleteGroup = async () => {
     try {
       setIsLoading(true)
@@ -142,6 +156,7 @@ export function useItems() {
   return {
     group,
     leaveOrDeleteGroup,
+    reorderItems,
     items,
     isOpen,
     isLoading,

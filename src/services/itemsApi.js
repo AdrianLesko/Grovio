@@ -4,22 +4,22 @@ const getUrl = (groupId) => {
   return API_URL + `/groups/${groupId}/items`
 } 
 
-const reorderItems = async (groupId, token, orderedIds) => {
+const reorderItems = async (orderedIds, token, groupId) => {
   const response = await fetch(getUrl(groupId) + '/reorder',{
     method: 'PATCH',
     headers: {
-      'Content-Type': 'application-json',
+      'Content-Type': 'application/json',
       'Authorization': `Bearer ${token}`
     },
-    body: JSON.stringify(orderedIds)
+    body: JSON.stringify({orderedIds})
   })
 
   if (!response.ok) {
     const errorData = await response.json()
-    throw new Error(errorData)
+    throw new Error(errorData.msg)
   }
 
-  const sucess = true
+  return true
 }
 
 const getAll = async ( token, groupId ) => {
@@ -127,4 +127,4 @@ const deleteBought = async (token, groupId) => {
   return true
 }
 
-export {getAll, createItem, deleteItem, toggleItem, patchItem, deleteBought}
+export {reorderItems, getAll, createItem, deleteItem, toggleItem, patchItem, deleteBought}
