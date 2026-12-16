@@ -28,6 +28,10 @@ const itemSchema = mongoose.Schema({
     index: true,
     required: true
   },
+  order: {
+    type: Number,
+    default: () => 0
+  },
   addedBy: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',

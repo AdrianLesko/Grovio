@@ -14,11 +14,37 @@ const validateReqContent = (user, group) => {
   }
 }
 
+const reorderItems = async (req,res,next) => {
+  try {
+    const { group, user } = req
+    validateReqContent(user, group)
+
+    const { orderedIds } = req.body
+    if (!orderedIds || !Array.isArray(orderedIds) || orderedIds.length < 1 || !orderedIds.every(id => mongoose.Types.ObjectId.isValid(id))) {
+      const err = new Error('Pri posúvaní položiek nastala chyba')
+      err.status = 400
+      throw err
+    }
+
+    const operations = orderedIds.map( (id,index) => {
+      return {
+        updateOne: {
+          filter: {group: group.id, _id: id},
+          update: { $set: {order: index} }
+        }
+      }
+    })
+   
+    await Item.bulkWrite(operations)
+    res.status(200).json( {msg: 'reordered'})
+  } catch (err) {next(err)}
+}
+
 const getItems = async (req, res, next) => {
   try {
     const { user, group } = req
     validateReqContent(user, group)
-    const items = await Item.find({ group: group.id }).sort({createdAt: -1}).populate('addedBy', 'username')
+    const items = await Item.find({ group: group.id }).sort({order: 1, createdAt: -1}).populate('addedBy', 'username')
     res.status(200).json(items)
   } catch (err) {
     next(err);
@@ -27,7 +53,6 @@ const getItems = async (req, res, next) => {
 
 const createItem = async (req, res, next) => {
   try {
-  
     const { user, group } = req
     const { title, quantity, unit } = req.body
 
@@ -129,4 +154,4 @@ const updateItem = async (req, res, next) => {
   }
 };
 
-export { getItems, createItem, deleteItem, updateItem, deleteBought };
+export { getItems, createItem, deleteItem, updateItem, deleteBought, reorderItems};
